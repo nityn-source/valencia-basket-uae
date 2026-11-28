@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   allowedDevOrigins: ["*.replit.dev", "*.replit.app", "*.janeway.replit.dev", "127.0.0.1"],
+  // Resize one image at a time. sharp otherwise starts a worker per CPU the
+  // host reports (dozens on Railway), each holding its own buffers; at 32 that
+  // raised peak memory from ~510 MB to ~640 MB in testing, with no speed gain.
+  experimental: {
+    imgOptConcurrency: 1,
+  },
   images: {
     contentDispositionType: "inline",
     remotePatterns: [

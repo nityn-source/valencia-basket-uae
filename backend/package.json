@@ -11,7 +11,7 @@
     "dev": "NODE_ENV=development tsx server/index.ts",
     "pretest": "playwright install chromium",
     "build": "tsx script/build.ts",
-    "start": "NODE_ENV=production MALLOC_ARENA_MAX=2 NODE_OPTIONS=--max-old-space-size=512 next start -p ${PORT:-5000}",
+    "start": "NODE_ENV=production MALLOC_ARENA_MAX=2 NODE_OPTIONS=--max-old-space-size=256 next start -p ${PORT:-5000}",
     "test": "node --conditions=react-server script/run-tests.mjs",
     "check": "tsc",
     "db:generate": "drizzle-kit generate",
